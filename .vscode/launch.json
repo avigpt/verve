@@ -1,0 +1,67 @@
+// A launch configuration that compiles the extension and then opens it inside a new window
+// Use IntelliSense to learn about possible attributes.
+// Hover to view descriptions of existing attributes.
+// For more information, visit: https://go.microsoft.com/fwlink/?linkid=830387
+{
+	"version": "0.2.0",
+	"configurations": [
+		{
+			"name": "Launch Stack",
+			"program": "${workspaceFolder}/src/index.ts",
+			"console": "internalConsole",
+			"outputCapture":"std",
+			"request": "launch",
+			"skipFiles": [
+				"<node_internals>/**"
+			],
+			"preLaunchTask": "tsc: watch - tsconfig.json",
+			"outFiles": [
+				"${workspaceFolder}/out/**/*.js",
+			],
+			"type": "node",
+			"serverReadyAction":{
+				"pattern": "Backend ready",
+				"killOnServerStop": true,
+				"action": "startDebugging",
+				"name": "Start Frontend"
+			},
+		},
+		{
+			"name": "Start Frontend",
+			"type": "extensionHost",
+			"request": "launch",
+			"args": [
+				"--extensionDevelopmentPath=${workspaceFolder}/extension"
+			],
+			"outFiles": [
+				"${workspaceFolder}/extension/out/**/*.js"
+			],
+			"preLaunchTask": "${defaultBuildTask}"
+		},
+		{
+			"name": "Production Frontend",
+			"type": "extensionHost",
+			"request": "launch",
+			"args": [
+				"--extensionDevelopmentPath=${workspaceFolder}/extension"
+			],
+			"outFiles": [
+				"${workspaceFolder}/extension/out/**/*.js"
+			],
+			"preLaunchTask": "Build production"
+		},
+		{
+			"name": "Extension Tests",
+			"type": "extensionHost",
+			"request": "launch",
+			"args": [
+				"--extensionDevelopmentPath=${workspaceFolder}/extension",
+				"--extensionTestsPath=${workspaceFolder}/extension/out/test/suite/index"
+			],
+			"outFiles": [
+				"${workspaceFolder}/extension/out/test/**/*.js"
+			],
+			"preLaunchTask": "${defaultBuildTask}"
+		}
+	]
+}

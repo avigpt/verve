@@ -1,0 +1,79 @@
+{
+  "name": "verve",
+  "displayName": "Verve",
+  "publisher": "cs210-verve",
+  "description": "Verve instantly provides relevant internet resources to help you debug, directly in your IDE.",
+  "version": "1.0.1",
+  "engines": {
+    "vscode": "^1.77.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./out/main.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "verve.openTerminal",
+        "title": "Verve: Open Terminal"
+      },
+      {
+        "command": "verve.openGUI",
+        "title": "Verve: Open Resources"
+      }
+    ],
+    "configuration": {
+      "title": "Verve",
+      "properties": {
+        "verve.openResourcesOnStartup": {
+          "type": "boolean",
+          "default": true,
+          "description": "Open Verve resource panel on startup."
+        },
+        "verve.openTerminalOnStartup": {
+          "type": "boolean",
+          "default": false,
+          "description": "Open Verve Terminal on startup."
+        },
+        "verve.ed.apiToken": {
+          "type": "string",
+          "default": "",
+          "description": "API Token for your Ed Account. Create one at https://edstem.org/us/settings/api-tokens."
+        },
+        "verve.ed.classList": {
+          "type": "array",
+          "description": "Limit Ed results to specific classes (e.g. CS101). Leave empty to search all active classes. Changes may not take effect immediately."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run esbuild-base -- --minify --tsconfig=tsconfig.prod.json",
+    "esbuild-base": "esbuild ./src/extension.ts --bundle --outfile=out/main.js --external:vscode --format=cjs --platform=node --sourcemap",
+    "compile": "npm run esbuild-base",
+    "watch": "npm run esbuild-base -- --watch",
+    "lint": "eslint src --ext ts"
+  },
+  "devDependencies": {
+    "@types/glob": "^8.0.1",
+    "@types/mocha": "^10.0.1",
+    "@types/node": "16.x",
+    "@types/uuid": "^9.0.1",
+    "@types/vscode": "^1.77.0",
+    "@typescript-eslint/eslint-plugin": "^5.49.0",
+    "@typescript-eslint/parser": "^5.49.0",
+    "@vscode/test-electron": "^2.2.2",
+    "esbuild": "^0.17.18",
+    "eslint": "^8.33.0",
+    "glob": "^8.1.0",
+    "mocha": "^10.1.0",
+    "node-pty": "^0.10.1",
+    "typescript": "^4.9.4"
+  },
+  "dependencies": {
+    "axios": "^1.3.5"
+  }
+}
